@@ -3,225 +3,330 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b0d17">
-  <title>EARN HIKARI — Airdrop List</title>
+  <meta name="theme-color" content="#f4f0e6">
+  <title>EARN HIKARI — Airdrop Directory</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
     :root {
-      --bg: #090b13;
-      --panel: #111522;
-      --panel2: #151b2b;
-      --text: #f4f6ff;
-      --muted: #9aa4bd;
-      --line: rgba(255,255,255,.09);
-      --accent: #a78bfa;
-      --accent2: #67e8f9;
+      --paper:#f4f0e6; --ink:#202820; --muted:#73776d; --line:#d9d4c7;
+      --orange:#ef673e; --green:#285c49; --lime:#d7e36b; --white:#fffdf7;
+      --shadow:5px 5px 0 #202820;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; color: var(--text);
-      background:
-        radial-gradient(ellipse at 15% 0%, rgba(124,58,237,.18), transparent 35%),
-        radial-gradient(ellipse at 95% 15%, rgba(34,211,238,.10), transparent 30%),
-        var(--bg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+    a{color:inherit}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topline{height:8px;background:repeating-linear-gradient(135deg,var(--orange) 0 12px,var(--lime) 12px 24px)}
+    header{padding:30px 0 24px;border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand-wrap{display:flex;flex-direction:column;gap:7px}
+    .brand{font:700 15px 'DM Mono',monospace;letter-spacing:.12em}
+    .ig-contact{display:inline-flex;align-items:center;gap:6px;font:11px 'DM Mono',monospace;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;transition:color .15s,border-color .15s}
+    .ig-contact:hover{color:var(--orange);border-bottom-color:var(--orange)}
+    .ig-contact svg{width:13px;height:13px;flex-shrink:0}
+    .nav-tag{font:12px 'DM Mono',monospace;color:var(--muted);text-transform:uppercase}
+    .hero{padding:64px 0 48px;display:grid;grid-template-columns:1.3fr .7fr;gap:35px;align-items:end}
+    .eyebrow{font:12px 'DM Mono',monospace;color:var(--green);letter-spacing:.13em;text-transform:uppercase;margin:0 0 16px}
+    h1{font:700 clamp(52px,9vw,106px)/.88 'Space Grotesk',sans-serif;letter-spacing:-.075em;margin:0}
+    h1 span{color:var(--orange)}
+    .hero-copy{max-width:350px;font-size:15px;line-height:1.7;color:#62685f;margin:0 0 5px}
+    .hero-copy strong{color:var(--ink)}
+    .ticker{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:11px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:11px 'DM Mono',monospace;text-transform:uppercase}
+    .ticker b{color:var(--orange);font-weight:500}
+    .toolbar{padding:30px 0 22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+    .section-title{font:700 24px 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:0}
+    .section-title .count{font-weight:500;font-size:15px;color:var(--muted);margin-left:6px}
+    .controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+    .search-wrap{position:relative;display:flex;align-items:center}
+    .search-wrap svg{position:absolute;left:11px;width:14px;height:14px;color:var(--muted);pointer-events:none}
+    .search{width:220px;border:1px solid var(--line);background:var(--white);padding:11px 13px 11px 34px;font:13px 'DM Sans',sans-serif;outline:none;border-radius:2px}
+    .search:focus{border-color:var(--green)}
+    .filter{border:1px solid var(--ink);background:transparent;padding:10px 13px;font:11px 'DM Mono',monospace;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+    .filter:hover{background:var(--ink);color:var(--white)}
+    .filter.active{background:var(--ink);color:var(--white);border-color:var(--ink);box-shadow:3px 3px 0 var(--orange)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:55px}
+    .card{background:var(--white);border:1px solid var(--ink);padding:21px;display:flex;flex-direction:column;min-height:390px;position:relative;transition:transform .18s,box-shadow .18s}
+    .card:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow)}
+    .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px}
+    .number{font:12px 'DM Mono',monospace;color:var(--ink);font-weight:500;letter-spacing:.04em}
+    .badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+    .potential{font:10px 'DM Mono',monospace;text-transform:uppercase;padding:5px 8px;background:#e7edcf;color:#35533d;border:1px solid #c6d4a6}
+    .potential.medium{background:#f8e5d7;color:#9a4c2d;border-color:#efc4aa}
+    .status{font:10px 'DM Mono',monospace;text-transform:uppercase;padding:5px 8px;border:1px solid}
+    .status.live{background:#e7edcf;color:#35533d;border-color:#c6d4a6}
+    .status.new{background:var(--lime);color:#2a3210;border-color:#b8c44a}
+    .status.ending{background:#f8e5d7;color:#9a4c2d;border-color:#efc4aa}
+    h2{font:700 27px 'Space Grotesk',sans-serif;letter-spacing:-.055em;margin:0 0 11px}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:19px}
+    .tag{font:10px 'DM Mono',monospace;border:1px solid var(--line);padding:5px 7px;color:#656b61}
+    .subhead{font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--green);margin:0 0 9px}
+    ol{padding-left:18px;margin:0 0 18px;font-size:13px;line-height:1.85;color:#50574e}
+    .meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+    .meta-label{display:block;font:10px 'DM Mono',monospace;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+    .meta-value{font-size:12px;font-weight:700;line-height:1.45}
+    .chain{grid-column:1/-1}
+    .join{display:flex;justify-content:space-between;align-items:center;background:var(--green);color:white;text-decoration:none;padding:12px 14px;margin-top:17px;font:12px 'DM Mono',monospace;text-transform:uppercase;transition:background .15s;border:none;cursor:pointer;width:100%}
+    .join:hover{background:var(--orange)}
+    .join.code-join{background:#3d4a2e;color:var(--lime)}
+    .join.code-join:hover{background:var(--orange);color:white}
+    .join span:last-child{font-size:18px;line-height:10px}
+    .empty{display:none;grid-column:1/-1;padding:35px;text-align:center;border:1px dashed var(--line);color:var(--muted)}
+    .notice{background:#e9e4d7;border:1px solid var(--line);padding:17px 20px;margin:0 0 50px;display:flex;gap:13px;font-size:12px;line-height:1.65;color:#555b52}
+    .notice b{color:var(--ink);white-space:nowrap}
+    footer{border-top:1px solid var(--ink);padding:22px 0 35px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font:11px 'DM Mono',monospace;color:var(--muted)}
+    .modal-backdrop{display:none;position:fixed;inset:0;background:#17231dcc;z-index:10;align-items:center;justify-content:center;padding:20px}
+    .modal-backdrop.show{display:flex}
+    .modal{width:min(420px,100%);background:var(--paper);border:1px solid var(--ink);padding:28px;box-shadow:8px 8px 0 var(--orange)}
+    .modal-kicker{font:11px 'DM Mono',monospace;color:var(--green);text-transform:uppercase;letter-spacing:.1em}
+    .modal h3{font:700 29px 'Space Grotesk',sans-serif;letter-spacing:-.05em;margin:12px 0}
+    .code{font:700 18px 'DM Mono',monospace;background:var(--lime);padding:13px;margin:18px 0;word-break:break-all}
+    .modal p{font-size:13px;line-height:1.6;color:#5e645a}
+    .modal-actions{display:flex;gap:9px;margin-top:22px}
+    .modal-actions button,.modal-actions a{flex:1;text-align:center;padding:12px;border:1px solid var(--ink);font:11px 'DM Mono',monospace;text-transform:uppercase;text-decoration:none;cursor:pointer}
+    .primary{background:var(--green);color:white;border-color:var(--green)!important}
+    .secondary{background:transparent;color:var(--ink)}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr .8fr}}
+    @media(max-width:620px){
+      .wrap{width:min(100% - 28px,500px)}
+      .hero{grid-template-columns:1fr;padding:48px 0 35px;gap:22px}
+      .hero-copy{max-width:470px}
+      .toolbar{align-items:flex-start;flex-direction:column}
+      .controls{width:100%;flex-wrap:wrap}
+      .search-wrap{flex:1;min-width:150px}
+      .search{width:100%}
+      .grid{grid-template-columns:1fr;gap:13px}
+      .card{min-height:0}
+      .nav{align-items:flex-start}
+      .nav-tag{font-size:10px}
+      .ig-contact{font-size:10px}
+      .notice{display:block}
+      .notice b{display:block;margin-bottom:5px}
     }
-    .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
-    header { padding: 52px 0 30px; text-align: center; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
-      border: 1px solid rgba(167,139,250,.3); border-radius: 999px;
-      color: #d8ccff; background: rgba(167,139,250,.08);
-      font-size: .75rem; letter-spacing: .14em; text-transform: uppercase;
-    }
-    h1 { margin: 15px 0 6px; font-size: clamp(2.3rem, 7vw, 4.3rem); line-height: 1.05; letter-spacing: .08em; }
-    h1 span { color: var(--accent); }
-    .subtitle { color: var(--muted); margin: 14px auto 0; max-width: 580px; }
-    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 20px 0 18px; }
-    .section-label { color: var(--muted); font-size: .83rem; letter-spacing: .1em; text-transform: uppercase; }
-    .count { color: #d8ccff; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 5px 10px; font-size: .8rem; }
-    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-bottom: 48px; }
-    .card {
-      background: linear-gradient(145deg, rgba(21,27,43,.96), rgba(13,16,27,.97));
-      border: 1px solid var(--line); border-radius: 20px; padding: 23px;
-      box-shadow: 0 16px 45px rgba(0,0,0,.16); min-width: 0;
-      transition: transform .2s ease, border-color .2s ease;
-    }
-    .card:hover { transform: translateY(-3px); border-color: rgba(167,139,250,.35); }
-    .card-head { display: flex; align-items: center; gap: 13px; margin-bottom: 16px; }
-    .logo {
-      width: 48px; height: 48px; display: grid; place-items: center; flex: 0 0 48px;
-      border-radius: 15px; font-weight: 800; font-size: 1.05rem; color: #0a0d16;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-    }
-    .project-title { margin: 0; font-size: 1.35rem; line-height: 1.2; }
-    .project-type { color: var(--muted); font-size: .82rem; margin-top: 4px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 19px; }
-    .tag { border: 1px solid rgba(167,139,250,.19); background: rgba(167,139,250,.08); color: #d6ccff; padding: 4px 9px; border-radius: 8px; font-size: .75rem; }
-    h3 { font-size: .9rem; margin: 0 0 9px; }
-    .tutorial { background: rgba(255,255,255,.025); border: 1px solid var(--line); padding: 13px 15px; border-radius: 13px; margin-bottom: 17px; }
-    ol { padding-left: 20px; margin: 0; color: #d8deee; font-size: .9rem; }
-    li { padding: 2px 0 2px 3px; }
-    .details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 17px; }
-    .detail { padding: 11px 12px; background: rgba(255,255,255,.035); border-radius: 12px; border: 1px solid var(--line); min-width: 0; }
-    .detail-label { display: block; font-size: .72rem; color: var(--muted); margin-bottom: 4px; }
-    .detail-value { font-size: .88rem; font-weight: 650; overflow-wrap: anywhere; }
-    .high { color: #6ee7b7; } .medium { color: #fcd34d; } .low { color: #67e8f9; }
-    .chain { margin: 0 0 18px; font-size: .85rem; color: #d6dcef; }
-    .chain strong { color: var(--muted); font-weight: 500; display: block; font-size: .72rem; margin-bottom: 3px; }
-    .join {
-      display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%;
-      text-decoration: none; color: #0a0d16; font-weight: 800; padding: 12px 16px;
-      border-radius: 12px; background: linear-gradient(100deg, var(--accent), var(--accent2));
-      border: 0; cursor: pointer; font-size: .92rem; transition: filter .2s ease, transform .2s ease;
-    }
-    .join:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    footer { border-top: 1px solid var(--line); color: var(--muted); text-align: center; padding: 22px 0 32px; font-size: .8rem; }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 10; display: none; place-items: center; padding: 18px; background: rgba(0,0,0,.72); backdrop-filter: blur(7px); }
-    .modal-backdrop.show { display: grid; }
-    .modal { width: min(420px, 100%); background: #141929; border: 1px solid rgba(167,139,250,.35); border-radius: 20px; padding: 25px; box-shadow: 0 24px 90px rgba(0,0,0,.45); }
-    .modal-mark { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: rgba(167,139,250,.14); color: #d8ccff; font-size: 1.3rem; margin-bottom: 14px; }
-    .modal h2 { margin: 0 0 7px; font-size: 1.35rem; }
-    .modal p { color: var(--muted); font-size: .92rem; margin: 0 0 16px; }
-    .code-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255,255,255,.05); border: 1px dashed rgba(167,139,250,.5); border-radius: 12px; padding: 12px; margin-bottom: 17px; }
-    .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; letter-spacing: .04em; overflow-wrap: anywhere; }
-    .copy { color: #e8e4ff; background: #292342; border: 1px solid rgba(167,139,250,.25); border-radius: 8px; padding: 7px 10px; cursor: pointer; white-space: nowrap; }
-    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .secondary { border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--text); padding: 11px; cursor: pointer; font-weight: 650; }
-    .continue { border: 0; border-radius: 12px; background: linear-gradient(100deg, var(--accent), var(--accent2)); color: #0a0d16; padding: 11px; cursor: pointer; font-weight: 800; }
-    .notice { color: var(--muted); font-size: .74rem; margin-top: 13px; }
-    @media (max-width: 700px) { header { padding-top: 38px; } .cards { grid-template-columns: 1fr; } .card { padding: 19px; } .toolbar { margin-top: 12px; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
   </style>
 </head>
 <body>
-  <header class="wrap">
-    <div class="eyebrow"><span>✦</span> Airdrop research & tracker</div>
-    <h1>EARN <span>HIKARI</span></h1>
-    <p class="subtitle">@etrgabriellll</p>
-  </header>
-
-  <main class="wrap">
-    <div class="toolbar">
-      <div class="section-label">Airdrop list</div>
-      <div class="count">04 Projects</div>
+  <div class="topline"></div>
+  <header>
+    <div class="wrap nav">
+      <div class="brand-wrap">
+        <div class="brand"></div>
+        <a class="ig-contact" href="https://www.instagram.com/etrgabriellll/" target="_blank" rel="noopener noreferrer">
+          Problem/Mau Tanya? →
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+      </div>
+      <div class="nav-tag">Independent Airdrop Directory · 2026</div>
     </div>
-
-    <section class="cards" aria-label="Daftar airdrop">
-      <article class="card">
-        <div class="card-head"><div class="logo">M</div><div><h2 class="project-title">Meridian</h2><div class="project-type">Trading · Prediction</div></div></div>
-        <div class="tags"><span class="tag">Chain</span><span class="tag">Trading</span><span class="tag">Prediction</span></div>
-        <div class="tutorial"><h3>Cara ikut</h3><ol><li>Connect wallet</li><li>Deposit</li><li>Trading</li><li>Make Prediction</li><li>Get Meridian Points</li></ol></div>
-        <div class="details">
-          <div class="detail"><span class="detail-label">Potensi</span><span class="detail-value high">High</span></div>
-          <div class="detail"><span class="detail-label">Kesulitan</span><span class="detail-value medium">High</span></div>
-          <div class="detail"><span class="detail-label">Deadline</span><span class="detail-value">On Going</span></div>
-          <div class="detail"><span class="detail-label">Chain</span><span class="detail-value">Robinhood Chain</span></div>
-        </div>
-        <a class="join" href="https://app.meridian.xyz/?ref=FRY5S5CVK1OS" target="_blank" rel="noopener noreferrer">Join Meridian <span>↗</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card-head"><div class="logo">A</div><div><h2 class="project-title">Apyx</h2><div class="project-type">Yield · Modal · Potential</div></div></div>
-        <div class="tags"><span class="tag">Yield</span><span class="tag">Modal</span><span class="tag">Potential</span></div>
-        <div class="tutorial"><h3>Cara ikut</h3><ol><li>Connect wallet</li><li>Buy APY/APX and hold</li><li>Earn Pips</li></ol></div>
-        <div class="details">
-          <div class="detail"><span class="detail-label">Potensi</span><span class="detail-value high">High</span></div>
-          <div class="detail"><span class="detail-label">Kesulitan</span><span class="detail-value medium">Medium</span></div>
-          <div class="detail"><span class="detail-label">Deadline</span><span class="detail-value">Q4 2026 / Q1 2027</span></div>
-          <div class="detail"><span class="detail-label">Chain</span><span class="detail-value">Ethereum, Base, BNB, Solana, Monad</span></div>
-        </div>
-        <a class="join" href="https://app.apyx.fi/join/uwbvff5" target="_blank" rel="noopener noreferrer">Join Apyx <span>↗</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card-head"><div class="logo">S</div><div><h2 class="project-title">Saturn</h2><div class="project-type">Yield · Modal · Potential</div></div></div>
-        <div class="tags"><span class="tag">Yield</span><span class="tag">Modal</span><span class="tag">Potential</span></div>
-        <div class="tutorial"><h3>Cara ikut</h3><ol><li>Connect wallet</li><li>Buy USDat and hold</li><li>Earn Points</li></ol></div>
-        <div class="details">
-          <div class="detail"><span class="detail-label">Potensi</span><span class="detail-value high">High</span></div>
-          <div class="detail"><span class="detail-label">Kesulitan</span><span class="detail-value medium">Medium</span></div>
-          <div class="detail"><span class="detail-label">Deadline</span><span class="detail-value">Q4 2026</span></div>
-          <div class="detail"><span class="detail-label">Chain</span><span class="detail-value">Ethereum, BNB, Monad</span></div>
-        </div>
-        <p class="chain"><strong>JOIN LINK</strong>app.saturn.credit</p>
-        <button class="join" type="button" data-code="SAT-66CD18EC" data-url="https://app.saturn.credit/">Join Saturn <span>↗</span></button>
-      </article>
-
-      <article class="card">
-        <div class="card-head"><div class="logo">D</div><div><h2 class="project-title">Dawn</h2><div class="project-type">Extension · Website · Simple</div></div></div>
-        <div class="tags"><span class="tag">Extension</span><span class="tag">Website</span><span class="tag">Simple</span></div>
-        <div class="tutorial"><h3>Cara ikut</h3><ol><li>Download extension</li><li>Sign up / login</li><li>Open / run extension</li><li>Earn Points</li></ol></div>
-        <div class="details">
-          <div class="detail"><span class="detail-label">Potensi</span><span class="detail-value medium">Medium</span></div>
-          <div class="detail"><span class="detail-label">Kesulitan</span><span class="detail-value low">Low</span></div>
-          <div class="detail"><span class="detail-label">Deadline</span><span class="detail-value">On Going</span></div>
-          <div class="detail"><span class="detail-label">Chain</span><span class="detail-value">Solana Chain</span></div>
-        </div>
-        <p class="chain"><strong>JOIN LINK</strong>Chrome Web Store · Dawn Validator</p>
-        <button class="join" type="button" data-code="sjhrhkbf" data-url="https://chromewebstore.google.com/detail/dawn-validator-chrome-ext/fpdkjdnhkakefebpekbdhillbhonfjjp">Join Dawn <span>↗</span></button>
-      </article>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div><p class="eyebrow">Research. Participate. Track.</p><h1>EARN<br><span>HIKARI.</span></h1></div>
+      <p class="hero-copy">A curated list of projects, quests, and opportunities worth keeping on your radar. <strong>Explore the details before you join.</strong></p>
     </section>
+    <div class="ticker"><span><b>●</b> 09 projects listed</span><span>Updated: November 2026</span><span>DYOR always ↗</span></div>
+    <section class="toolbar">
+      <h2 class="section-title">Airdrop index <span style="color:var(--orange)">/ 09</span> <span class="count" id="resultCount">Showing 9 of 9</span></h2>
+      <div class="controls">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search" class="search" type="search" placeholder="Search project..." aria-label="Cari project">
+        </div>
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="high">High potential</button>
+        <button class="filter" data-filter="medium">Medium</button>
+      </div>
+    </section>
+    <section class="grid" id="projectGrid">
+      <article class="card" data-name="meridian" data-potential="high">
+        <div class="card-top">
+          <span class="number">01 / PROJECT</span>
+          <div class="badges">
+            <span class="status live">Live</span>
+            <span class="potential">High potential</span>
+          </div>
+        </div>
+        <h2>Meridian</h2><div class="tags"><span class="tag">Chain</span><span class="tag">Trading</span><span class="tag">Prediction</span></div>
+        <p class="subhead">Cara ikut</p><ol><li>Connect wallet</li><li>Deposit</li><li>Trading</li><li>Make Prediction</li><li>Get Meridian Points</li></ol>
+        <div class="meta"><div><span class="meta-label">Kesulitan</span><span class="meta-value">High</span></div><div><span class="meta-label">Deadline</span><span class="meta-value">On Going</span></div><div class="chain"><span class="meta-label">Chain</span><span class="meta-value">Robinhood Chain</span></div></div>
+        <a class="join" href="https://app.meridian.xyz/?ref=FRY5S5CVK1OS" target="_blank" rel="noopener noreferrer">Join project <span>↗</span></a>
+      </article>
+      <article class="card" data-name="apyx" data-potential="high">
+        <div class="card-top">
+          <span class="number">02 / PROJECT</span>
+          <div class="badges">
+            <span class="status ending">Ending Soon</span>
+            <span class="potential">High potential</span>
+          </div>
+        </div>
+        <h2>Apyx</h2><div class="tags"><span class="tag">Yield</span><span class="tag">Modal</span><span class="tag">Potential</span></div>
+        <p class="subhead">Cara ikut</p><ol><li>Connect wallet</li><li>Buy APY/APX and hold</li><li>Earn Pips</li></ol>
+        <div class="meta"><div><span class="meta-label">Kesulitan</span><span class="meta-value">Medium</span></div><div><span class="meta-label">Deadline</span><span class="meta-value">Q4 2026 / Q1 2027</span></div><div class="chain"><span class="meta-label">Chain</span><span class="meta-value">Ethereum, Base, BNB, Solana, Monad</span></div></div>
+        <a class="join" href="https://app.apyx.fi/join/uwbvff5" target="_blank" rel="noopener noreferrer">Join project <span>↗</span></a>
+      </article>
+      <article class="card" data-name="saturn" data-potential="high">
+        <div class="card-top">
+          <span class="number">03 / PROJECT</span>
+          <div class="badges">
+            <span class="status ending">Ending Soon</span>
+            <span class="potential">High potential</span>
+          </div>
+        </div>
+        <h2>Saturn</h2><div class="tags"><span class="tag">Yield</span><span class="tag">Modal</span><span class="tag">Potential</span></div>
+        <p class="subhead">Cara ikut</p><ol><li>Connect wallet</li><li>Buy USDat and hold</li><li>Earn Points</li></ol>
+        <div class="meta"><div><span class="meta-label">Kesulitan</span><span class="meta-value">Medium</span></div><div><span class="meta-label">Deadline</span><span class="meta-value">Q4 2026</span></div><div class="chain"><span class="meta-label">Chain</span><span class="meta-value">Ethereum, BNB, Monad</span></div></div>
+        <button class="join code-join" data-code="SAT-66CD18EC" data-url="https://app.saturn.credit/">Join project <span>↗</span></button>
+      </article>
+      <article class="card" data-name="dawn" data-potential="medium">
+        <div class="card-top">
+          <span class="number">04 / PROJECT</span>
+          <div class="badges">
+            <span class="status live">Live</span>
+            <span class="potential medium">Medium potential</span>
+          </div>
+        </div>
+        <h2>Dawn</h2><div class="tags"><span class="tag">Extension</span><span class="tag">Website</span><span class="tag">Simple</span></div>
+        <p class="subhead">Cara ikut</p><ol><li>Download Extension</li><li>Sign up / login</li><li>Open / running extension</li><li>Earn Points</li></ol>
+        <div class="meta"><div><span class="meta-label">Kesulitan</span><span class="meta-value">Low</span></div><div><span class="meta-label">Deadline</span><span class="meta-value">On Going</span></div><div class="chain"><span class="meta-label">Chain</span><span class="meta-value">Solana Chain</span></div></div>
+        <button class="join code-join" data-code="sjhrhkbf" data-url="https://chromewebstore.google.com/detail/dawn-validator-chrome-ext/fpdkjdnhkakefebpekbdhillbhonfjjp">Join project <span>↗</span></button>
+      </article>
+      <article class="card" data-name="metric" data-potential="high">
+        <div class="card-top">
+          <span class="number">05 / PROJECT</span>
+          <div class="badges">
+            <span class="status new">New</span>
+            <span class="potential">High potential</span>
+          </div>
+        </div>
+        <h2>Metric</h2><div class="tags"><span class="tag">Pool</span><span class="tag">Swap</span><span class="tag">Hold</span></div>
+        <p class="subhead">Cara ikut</p><ol><li>Connect wallet</li><li>Swap</li><li>Put funds in pool</li><li>Get Metric Points</li></ol>
+        <div class="meta"><div><span class="meta-label">Kesulitan</span><span class="meta-value">Medium</span></div><div><span class="meta-label">Deadline</span><span class="meta-value">On Going</span></div><div class="chain"><span class="meta-label">Chain</span><span class="meta-value">Ethereum, BNB, Robinhood</span></div></div>
+        <a class="join" href="https://app.metric.xyz/r/bielhikari" target="_blank" rel="noopener noreferrer">Join project <span>↗</span></a>
+      </article>
+      <article class="card" data-name="bullgems bull gem" data-potential="medium">
+        <div class="card-top">
+          <span class="number">06 / PROJECT</span>
+          <div class="badges">
+            <span class="status live">Live</span>
+            <span class="potential medium">Medium potential</span>
+          </div>
+        </div>
+        <h2>BullGems</h2><div class="tags"><span class="tag">Mining</span><span class="tag">Game</span><span class="tag">P2P</span></div>
+        <p class="subhead">Cara ikut</p><ol><li>Connect wallet</li><li>Mining</li><li>Get Gems</li><li>Buy item at shop and upgrade</li><li>Repeat</li></ol>
+        <div class="meta"><div><span class="meta-label">Kesulitan</span><span class="meta-value">Low</span></div><div><span class="meta-label">Deadline</span><span class="meta-value">On Going</span></div><div class="chain"><span class="meta-label">Chain</span><span class="meta-value">BNB, Robinhood, Base</span></div></div>
+        <a class="join" href="https://gem.bullshot.io/r/0x3a02eeaf" target="_blank" rel="noopener noreferrer">Join project <span>↗</span></a>
+      </article>
+      <article class="card" data-name="action model actionmodel" data-potential="high">
+        <div class="card-top">
+          <span class="number">07 / PROJECT</span>
+          <div class="badges">
+            <span class="status new">New</span>
+            <span class="potential">High potential</span>
+          </div>
+        </div>
+        <h2>Action Model</h2><div class="tags"><span class="tag">Trace</span><span class="tag">Extension</span><span class="tag">Task</span></div>
+        <p class="subhead">Cara ikut</p><ol><li>Connect wallet</li><li>Train AI</li><li>Clear Quests</li><li>Get LAM</li></ol>
+        <div class="meta"><div><span class="meta-label">Kesulitan</span><span class="meta-value">High</span></div><div><span class="meta-label">Deadline</span><span class="meta-value">On Going</span></div><div class="chain"><span class="meta-label">Chain</span><span class="meta-value">TBA</span></div></div>
+        <a class="join" href="https://train.actionmodel.com/auth?mode=sign-up&referral=biell" target="_blank" rel="noopener noreferrer">Join project <span>↗</span></a>
+      </article>
+      <article class="card" data-name="sweep" data-potential="medium">
+        <div class="card-top">
+          <span class="number">08 / PROJECT</span>
+          <div class="badges">
+            <span class="status live">Live</span>
+            <span class="potential medium">Medium potential</span>
+          </div>
+        </div>
+        <h2>Sweep</h2><div class="tags"><span class="tag">Yapping</span><span class="tag">Games</span><span class="tag">Quest</span></div>
+        <p class="subhead">Cara ikut</p><ol><li>Connect wallet</li><li>Deposit (optional)</li><li>Play Games</li><li>Yapping on Discord</li><li>Get OG Role</li></ol>
+        <div class="meta"><div><span class="meta-label">Kesulitan</span><span class="meta-value">Medium</span></div><div><span class="meta-label">Deadline</span><span class="meta-value">On Going</span></div><div class="chain"><span class="meta-label">Chain</span><span class="meta-value">BNB Chain</span></div></div>
+        <a class="join" href="https://sweep.finance/?referrer_code=DERCZVFH" target="_blank" rel="noopener noreferrer">Join project <span>↗</span></a>
+      </article>
+      <article class="card" data-name="lunor" data-potential="medium">
+        <div class="card-top">
+          <span class="number">09 / PROJECT</span>
+          <div class="badges">
+            <span class="status live">Live</span>
+            <span class="potential medium">Medium potential</span>
+          </div>
+        </div>
+        <h2>Lunor</h2><div class="tags"><span class="tag">Quest</span><span class="tag">Yapping</span><span class="tag">Hold</span></div>
+        <p class="subhead">Cara ikut</p><ol><li>Join Discord</li><li>Yapping</li><li>Get Role</li><li>Buy Token</li></ol>
+        <div class="meta"><div><span class="meta-label">Kesulitan</span><span class="meta-value">Medium</span></div><div><span class="meta-label">Deadline</span><span class="meta-value">On Going</span></div><div class="chain"><span class="meta-label">Chain</span><span class="meta-value">Ethereum Chain</span></div></div>
+        <a class="join" href="https://discord.gg/dnNSM7EZ7A" target="_blank" rel="noopener noreferrer">Join project <span>↗</span></a>
+      </article>
+      <div class="empty" id="empty">Tidak ada project yang cocok dengan pencarianmu.</div>
+    </section>
+    <aside class="notice"><b>⚠ Catatan risiko</b><span>Informasi dan label potensi di halaman ini bukan jaminan reward. Beberapa aktivitas melibatkan pembelian token, deposit, atau penyediaan likuiditas yang berisiko kehilangan dana. Periksa situs dan kontrak resmi, jangan pernah membagikan seed phrase/private key, dan selalu pakai uang dingin.</span></aside>
   </main>
-
-  <footer class="wrap">EARN HIKARI · DYOR before depositing or connecting your wallet.</footer>
+  <footer class="wrap"><span>© 2026 EARN HIKARI</span><span> Love You All, For All Time.</span></footer>
 
   <div class="modal-backdrop" id="codeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
-      <div class="modal-mark">✦</div>
-      <h2 id="modalTitle">Referral code boost</h2>
-      <p id="modalText">Gunakan kode berikut untuk mendapatkan boost sebelum melanjutkan.</p>
-      <div class="code-row"><span class="code" id="refCode"></span><button class="copy" id="copyCode" type="button">Copy code</button></div>
-      <div class="modal-actions"><button class="secondary" id="cancelModal" type="button">Batal</button><button class="continue" id="continueJoin" type="button">Lanjut ke website ↗</button></div>
-      <div class="notice">Pastikan wallet address sudah benar</div>
+      <div class="modal-kicker">Referral boost code</div>
+      <h3 id="modalTitle">Sebelum lanjut...</h3>
+      <p>Gunakan kode berikut untuk mendapatkan boost saat bergabung:</p>
+      <div class="code" id="refCode">SAT-66CD18EC</div>
+      <p id="copyStatus" aria-live="polite">Salin kode, lalu lanjut ke halaman project.</p>
+      <div class="modal-actions">
+        <button class="secondary" id="copyCode">Copy code</button>
+        <a class="primary" id="continueJoin" href="#" target="_blank" rel="noopener noreferrer">Lanjut ↗</a>
+      </div>
     </div>
   </div>
-
   <script>
-    const modal = document.getElementById('codeModal');
-    const refCode = document.getElementById('refCode');
-    const copyButton = document.getElementById('copyCode');
-    const continueButton = document.getElementById('continueJoin');
-    let destination = '';
+    const search = document.getElementById('search');
+    const cards = [...document.querySelectorAll('.card')];
+    const filters = [...document.querySelectorAll('.filter')];
+    const empty = document.getElementById('empty');
+    const resultCount = document.getElementById('resultCount');
+    let activeFilter = 'all';
+    const total = cards.length;
 
-    document.querySelectorAll('button[data-code]').forEach(button => {
-      button.addEventListener('click', () => {
-        refCode.textContent = button.dataset.code;
-        destination = button.dataset.url;
-        copyButton.textContent = 'Copy code';
-        modal.classList.add('show');
-        document.getElementById('cancelModal').focus();
+    function updateCards() {
+      const term = search.value.toLowerCase().trim();
+      let visible = 0;
+      cards.forEach(card => {
+        const matchesText = card.dataset.name.includes(term) || card.innerText.toLowerCase().includes(term);
+        const matchesFilter = activeFilter === 'all' || card.dataset.potential === activeFilter;
+        const show = matchesText && matchesFilter;
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visible++;
       });
-    });
+      empty.style.display = visible ? 'none' : 'block';
+      resultCount.textContent = `Showing ${visible} of ${total}`;
+    }
+    search.addEventListener('input', updateCards);
+    filters.forEach(btn => btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.filter;
+      filters.forEach(item => item.classList.toggle('active', item === btn));
+      updateCards();
+    }));
 
-    function closeModal() { modal.classList.remove('show'); destination = ''; }
-    document.getElementById('cancelModal').addEventListener('click', closeModal);
-    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
-
-    copyButton.addEventListener('click', async () => {
-      const code = refCode.textContent;
+    const modal = document.getElementById('codeModal');
+    const codeEl = document.getElementById('refCode');
+    const continueBtn = document.getElementById('continueJoin');
+    const copyStatus = document.getElementById('copyStatus');
+    document.querySelectorAll('.code-join').forEach(btn => btn.addEventListener('click', () => {
+      codeEl.textContent = btn.dataset.code;
+      continueBtn.href = btn.dataset.url;
+      copyStatus.textContent = 'Salin kode, lalu lanjut ke halaman project.';
+      modal.classList.add('show');
+    }));
+    const copyBtn = document.getElementById('copyCode');
+    copyBtn.addEventListener('click', async () => {
+      const code = codeEl.textContent;
       try {
         await navigator.clipboard.writeText(code);
-        copyButton.textContent = 'Copied!';
+        copyStatus.textContent = 'Kode berhasil disalin.';
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy code'; }, 1800);
       } catch {
-        const area = document.createElement('textarea');
-        area.value = code;
-        area.style.position = 'fixed';
-        area.style.opacity = '0';
-        document.body.appendChild(area);
-        area.select();
-        try { document.execCommand('copy'); copyButton.textContent = 'Copied!'; }
-        catch { copyButton.textContent = 'Select code'; }
-        area.remove();
+        copyStatus.textContent = 'Salin kode secara manual dari kotak di atas.';
       }
     });
-
-    continueButton.addEventListener('click', () => {
-      if (destination) window.open(destination, '_blank', 'noopener,noreferrer');
-      closeModal();
-    });
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('show'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('show'); });
   </script>
 </body>
 </html>
